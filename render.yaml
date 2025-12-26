@@ -1,0 +1,33 @@
+# render.yaml
+# Manifiesto de Infraestructura como Código para Render.
+# Define los servicios del backend (Strapi) y la base de datos.
+
+services:
+  # --- Servicio 1: Backend de Strapi (Aplicación Node.js) ---
+  - type: web
+    name: curcumin-strapi-backend
+    env: node
+    rootDir: ./backend # Directorio raíz para este servicio
+    plan: free # Especifica el plan gratuito
+    buildCommand: "pnpm install && pnpm build"
+    startCommand: "pnpm start"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: curcumin-strapi-db # Nombre de la base de datos a la que se conectará
+          property: connectionString
+      # --- CLAVES SECRETAS - ¡Añadir en el Dashboard de Render! ---
+      - key: APP_KEYS
+      - key: API_TOKEN_SALT
+      - key: ADMIN_JWT_SECRET
+      - key: JWT_SECRET # Alias para ADMIN_JWT_SECRET
+
+  # --- Servicio 2: Base de Datos PostgreSQL ---
+  - type: psql
+    name: curcumin-strapi-db
+    plan: free # Especifica el plan gratuito
+    databaseName: curcumin_strapi
+    user: strapi
+    # La contraseña será generada automáticamente por Render

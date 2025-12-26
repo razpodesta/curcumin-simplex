@@ -1,0 +1,18 @@
+# .gitattributes
+# SSoT para la normalización de finales de línea en el repositorio.
+# Asegura la compatibilidad entre Windows y entornos de despliegue Linux.
+
+# Directiva 1: Auto-detección y normalización para la mayoría de los archivos de texto.
+# Git intentará adivinar si un archivo es de texto y lo convertirá a LF en el repo.
+* text=auto
+
+# Directiva 2 (CRÍTICA): Forzar explícitamente que los scripts de shell
+# y otros archivos de configuración de Linux SIEMPRE usen finales de línea LF.
+# Esto previene errores de ejecución en los servidores de CI/CD.
+*.sh eol=lf
+*.bash eol=lf
+
+# Directiva 3 (Opcional pero recomendada): Asegurar que los archivos por lotes de Windows
+# mantengan sus finales de línea CRLF, si alguna vez los usas.
+*.bat eol=crlf
+*.cmd eol=crlf
